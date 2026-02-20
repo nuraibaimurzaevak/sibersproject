@@ -1,0 +1,373 @@
+.employees-page {
+    padding: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #000;
+}
+
+.page-header h1 {
+    font-size: 28px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.btn-primary {
+    background: #000;
+    color: #fff;
+    border: 2px solid #000;
+    width: 40px;
+    height: 40px;
+    font-size: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-primary:hover {
+    background: #fff;
+    color: #000;
+}
+
+.filters {
+    margin-bottom: 30px;
+}
+
+.filter-input {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px;
+    border: 2px solid #000;
+    font-size: 14px;
+}
+
+.filter-input:focus {
+    outline: none;
+    background: #f0f0f0;
+}
+
+.loading,
+.empty {
+    text-align: center;
+    padding: 60px;
+    border: 2px solid #000;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.empty {
+    border-style: dashed;
+    color: #666;
+}
+
+.create-form {
+    background: #fff;
+    border: 2px solid #000;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+.create-form h3 {
+    margin: 0 0 20px 0;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #000;
+    padding-bottom: 10px;
+}
+
+.employees-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.employee-card {
+    border: 2px solid #000;
+    padding: 20px;
+    background: #fff;
+}
+
+.employee-info h3 {
+    margin: 0 0 10px 0;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.employee-info p {
+    margin: 0 0 10px 0;
+    color: #666;
+    font-size: 14px;
+}
+
+.role-badge {
+    display: inline-block;
+    background: #000;
+    color: #fff;
+    padding: 4px 10px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.employee-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #000;
+}
+
+.btn-edit,
+.btn-delete {
+    flex: 1;
+    padding: 8px;
+    font-size: 12px;
+    text-transform: uppercase;
+    font-weight: bold;
+    border: 2px solid #000;
+    cursor: pointer;
+}
+
+.btn-edit {
+    background: #000;
+    color: #fff;
+}
+
+.btn-edit:hover {
+    background: #fff;
+    color: #000;
+}
+
+.btn-delete {
+    background: #fff;
+    color: #000;
+}
+
+.btn-delete:hover {
+    background: #000;
+    color: #fff;
+}
+
+.edit-form,
+.create-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.edit-form input,
+.create-form input,
+.edit-form select,
+.create-form select {
+    padding: 10px;
+    border: 2px solid #000;
+    font-size: 14px;
+}
+
+.edit-form input:focus,
+.create-form input:focus,
+.edit-form select:focus,
+.create-form select:focus {
+    outline: none;
+    background: #f0f0f0;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.btn-cancel {
+    background: #fff;
+    color: #000;
+    border: 2px solid #000;
+    padding: 10px 20px;
+}
+
+/* Стили для модального окна */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    background: white;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #666;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s;
+}
+
+.modal-close:hover {
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+.modal-header {
+    padding: 24px 24px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.modal-header h2 {
+    margin: 0 0 20px 0;
+    color: #333;
+    font-size: 24px;
+}
+
+.modal-body {
+    padding: 24px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    font-weight: 600;
+    color: #666;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.info-value {
+    color: #333;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.info-value.role-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.info-value.role-badge.employee {
+    background-color: #e3f2fd;
+    color: #1976d2;
+}
+
+.info-value.role-badge.projectmanager {
+    background-color: #fff3e0;
+    color: #f57c00;
+}
+
+.info-value.role-badge.director {
+    background-color: #f3e5f5;
+    color: #7b1fa2;
+}
+
+.modal-footer {
+    padding: 20px 24px;
+    border-top: 1px solid #eee;
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+.modal-footer button {
+    padding: 10px 20px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+/* Курсор для карточек сотрудников */
+.employee-card {
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.employee-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Предотвращаем всплытие клика для кнопок действий */
+.employee-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.employee-actions button,
+.form-actions button {
+    z-index: 10;
+}

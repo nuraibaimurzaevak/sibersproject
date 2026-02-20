@@ -1,0 +1,9 @@
+bin/
+obj/
+*.db
+*.db-journal
+Uploads/
+wwwroot/
+.vs/
+*.user
+*.suo
